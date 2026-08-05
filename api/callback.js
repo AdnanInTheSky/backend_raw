@@ -1,7 +1,7 @@
 import { dbConnect, Order } from './_db.js';
 
 export default async function handler(req, res) {
-  const invoice_number = req.method === 'POST' ? req.body.invoice_number : req.query.invoice_number;[cite: 1]
+  const invoice_number = req.method === 'POST' ? req.body.invoice_number : req.query.invoice_number;
 
   if (!invoice_number) {
     return res.redirect(302, `${process.env.FRONTEND_URL}/payment-failed?reason=missing_invoice`);
@@ -13,11 +13,11 @@ export default async function handler(req, res) {
     const verifyRes = await fetch('https://sandbox.paystation.com.bd/transaction-status', {
       method: 'POST',
       headers: {
-        'merchantId': process.env.PAYSTATION_MERCHANT_ID,[cite: 1]
+        'merchantId': process.env.PAYSTATION_MERCHANT_ID,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ invoice_number })[cite: 1]
-    });[cite: 1]
+      body: JSON.stringify({ invoice_number })
+    });
 
     const verifyData = await verifyRes.json();
 
